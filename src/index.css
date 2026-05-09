@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 30% 97%;
+    --foreground: 213 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 40% 10%;
+
+    --primary: 170 70% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 60% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 93%;
+    --muted-foreground: 213 15% 50%;
+
+    --accent: 170 50% 92%;
+    --accent-foreground: 170 70% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 170 70% 40%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 213 60% 8%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 170 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 50% 14%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 213 40% 18%;
+    --sidebar-ring: 170 70% 45%;
+
+    /* Custom tokens */
+    --navy: 213 60% 8%;
+    --navy-light: 213 50% 14%;
+    --teal: 170 70% 40%;
+    --teal-glow: 170 80% 55%;
+    --cyan: 185 70% 50%;
+    --emerald: 155 60% 45%;
+    --gold: 40 90% 55%;
+    --surface-glass: 213 30% 95% / 0.8;
+
+    --gradient-hero: linear-gradient(135deg, hsl(213 60% 8%), hsl(213 50% 14%), hsl(220 45% 12%));
+    --gradient-teal: linear-gradient(135deg, hsl(170 70% 40%), hsl(185 70% 50%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 30% 97%));
+
+    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl shadow-lg;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-teal {
+    background: var(--gradient-teal);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-teal);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 30px hsl(170 70% 40% / 0.3), 0 0 60px hsl(170 70% 40% / 0.1);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .nav-glass {
+    @apply bg-background/80 backdrop-blur-xl border-b border-border/50;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
